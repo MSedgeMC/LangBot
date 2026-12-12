@@ -1,4 +1,5 @@
 {
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "Đã tắt lưu trữ vectơ. Hãy bật cơ sở dữ liệu vectơ hoặc để trống mô hình nhúng.",
   "LangBot push test": "Kiểm tra gửi tin LangBot",
   "Regenerating reply": "Đang tạo lại phản hồi",
   "Last turn removed": "Đã xóa lượt trao đổi cuối",

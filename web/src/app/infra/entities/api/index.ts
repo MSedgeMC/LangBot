@@ -742,6 +742,7 @@ export interface KnowledgeBase {
   emoji?: string;
   // New unified fields
   knowledge_engine_plugin_id?: string;
+  retrieval_mode?: 'legacy' | 'full_text' | 'vector' | 'hybrid';
   creation_settings?: Record<string, unknown>;
   retrieval_settings?: Record<string, unknown>;
   initialized?: boolean;
@@ -790,7 +791,16 @@ export interface ApiRespKnowledgeBaseFiles {
 export interface KnowledgeBaseFile {
   uuid: string;
   file_name: string;
+  display_name?: string | null;
   status: string;
+  artifact_id?: string | null;
+  created_at?: string;
+}
+
+export interface KnowledgeFileChunk {
+  id: string;
+  document?: string | null;
+  metadata?: { text?: string; chunk_index?: number };
 }
 
 // plugins

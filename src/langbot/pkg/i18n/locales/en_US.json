@@ -1,4 +1,5 @@
 {
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "Vector storage is disabled. Enable a vector database or leave the embedding model empty.",
   "LangBot push test": "LangBot push test",
   "Regenerating reply": "Regenerating reply",
   "Last turn removed": "Last turn removed",

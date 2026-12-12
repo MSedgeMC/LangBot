@@ -1,4 +1,5 @@
 {
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "ベクトルストレージが無効です。ベクトルデータベースを有効にするか、埋め込みモデルを空欄にしてください。",
   "LangBot push test": "LangBot プッシュテスト",
   "Regenerating reply": "応答を再生成しています",
   "Last turn removed": "最後のやり取りを削除しました",

@@ -25,7 +25,7 @@ import {
   isSupportAdminSession,
   useCurrentWorkspace,
 } from '@/app/infra/http';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useMatch } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { extractI18nObject } from '@/i18n/I18nProvider';
 import { CircleHelp } from 'lucide-react';
@@ -227,9 +227,11 @@ function HomeLayoutInner({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const pathname = location.pathname;
   // A canvas takes the whole surface; its controls go to the top bar.
-  const canvas =
-    pathname === '/home/workflows' &&
-    new URLSearchParams(location.search).has('id');
+  const searchParams = new URLSearchParams(location.search);
+  const canvas = pathname === '/home/workflows' && searchParams.has('id');
+  const detailId = searchParams.get('id');
+  const knowledgeRoute = useMatch('/home/knowledge');
+  const knowledgeDetail = !!knowledgeRoute && !!detailId && detailId !== 'new';
   const [pageHeader, setPageHeader] = useState<HTMLElement | null>(null);
   const { t } = useTranslation();
 
@@ -293,8 +295,12 @@ function HomeLayoutInner({ children }: { children: React.ReactNode }) {
                 canvas && '@max-3xl/header:hidden',
               )}
             />
-            <Breadcrumb className={cn(canvas && 'min-w-0 shrink')}>
-              <BreadcrumbList className={cn(canvas && 'flex-nowrap')}>
+            <Breadcrumb
+              className={cn((canvas || knowledgeDetail) && 'min-w-0 shrink')}
+            >
+              <BreadcrumbList
+                className={cn((canvas || knowledgeDetail) && 'flex-nowrap')}
+              >
                 <BreadcrumbItem
                   className={cn('hidden md:block', canvas && 'md:hidden')}
                 >
@@ -347,10 +353,13 @@ function HomeLayoutInner({ children }: { children: React.ReactNode }) {
                 )}
               </BreadcrumbList>
             </Breadcrumb>
-            {canvas && (
+            {(canvas || knowledgeDetail) && (
               <div
                 ref={setPageHeader}
-                className="flex shrink-0 grow items-center gap-2 @max-3xl/header:gap-1"
+                className={cn(
+                  'flex shrink-0 items-center gap-2',
+                  canvas ? 'grow @max-3xl/header:gap-1' : 'ml-auto',
+                )}
               />
             )}
           </div>

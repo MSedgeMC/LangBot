@@ -1,4 +1,5 @@
 {
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "ปิดใช้งานพื้นที่จัดเก็บเวกเตอร์อยู่ โปรดเปิดใช้ฐานข้อมูลเวกเตอร์หรือเว้นช่องโมเดลฝังตัวไว้",
   "LangBot push test": "ทดสอบการส่งข้อความ LangBot",
   "Regenerating reply": "กำลังสร้างคำตอบใหม่",
   "Last turn removed": "ลบการโต้ตอบครั้งล่าสุดแล้ว",

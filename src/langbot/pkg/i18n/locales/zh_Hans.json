@@ -1,4 +1,5 @@
 {
+  "Vector storage is disabled. Enable a vector database or leave the embedding model empty.": "已停用向量存储。请启用向量库，或将嵌入模型留空。",
   "LangBot push test": "LangBot 推送测试",
   "Regenerating reply": "正在重新生成",
   "Last turn removed": "已删除最后一轮问答",
