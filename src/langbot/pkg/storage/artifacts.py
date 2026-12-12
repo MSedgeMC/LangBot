@@ -1392,6 +1392,10 @@ class ArtifactService:
             )
         return True
 
+    @staticmethod
+    def _alias_exists(workspace, content_ref):
+        return sa.exists().where(ContentAlias.workspace_uuid == workspace, ContentAlias.content_ref == content_ref)
+
     async def _collect_orphaned_external_content(self, context, *, limit: int) -> int:
         async with self.ap.persistence_mgr.tenant_uow(context.workspace_uuid) as uow:
             orphans = (
@@ -1402,6 +1406,7 @@ class ArtifactService:
                             ContentObject.workspace_uuid == context.workspace_uuid,
                             ContentObject.owner_type == 'artifact',
                             ContentObject.backend != 'database',
+                            ~self._alias_exists(ContentObject.workspace_uuid, ContentObject.ref),
                             sa.not_(
                                 sa.exists().where(
                                     Artifact.workspace_uuid == ContentObject.workspace_uuid,
@@ -1445,6 +1450,10 @@ class ArtifactService:
                 return True
             if content['owner_type'] != 'artifact' or content['owner'] != artifact_id:
                 raise RuntimeError('Artifact cannot collect content owned by another business')
+            # The FK on a retained upload alias blocks the ContentObject DELETE,
+            # but for external stores that happens *after* removing the bytes.
+            if await uow.session.scalar(sa.select(self._alias_exists(context.workspace_uuid, row['content_ref']))):
+                return False
             # Delete Artifact first so any RESTRICT foreign key (e.g. knowledge_base_files)
             # rejects collection before any external object bytes are removed.
             await uow.execute(sa.delete(Artifact).where(*self._scope(context, artifact_id)))
